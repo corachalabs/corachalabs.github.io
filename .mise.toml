@@ -1,0 +1,18 @@
+[tools]
+node = "24.13.0"
+pnpm = "10.25.0"
+
+[env]
+ASTRO_TELEMETRY_DISABLED = "1"
+
+[tasks.install]
+run = "pnpm install --frozen-lockfile"
+
+[tasks.build]
+run = "pnpm build"
+
+[tasks.dev]
+run = "pnpm dev"
+
+[tasks.preview]
+run = "pnpm preview"

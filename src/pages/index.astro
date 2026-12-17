@@ -1,0 +1,167 @@
+---
+const projects = [
+  {
+    name: "Kanban4Agents",
+    path: "/kanban4agents/",
+    summary: "Plan work, track dependencies and verify delivery.",
+  },
+  {
+    name: "Q4Agents",
+    path: "/q4agents/",
+    summary: "Queue tasks and share capacity across runners.",
+  },
+]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1314" />
+    <meta name="description" content="Explore Kanban4Agents and Q4Agents, tools for coordinating work across people, AI agents and automation." />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/ibm-plex-mono/regular.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Coracha Labs</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span><b aria-hidden="true">&gt;_</b> labs.coracha.dev</span>
+        <a href="https://github.com/corachalabs">GitHub <b aria-hidden="true">↗</b></a>
+      </header>
+      <h1>Coracha <span>Labs</span><i aria-hidden="true"></i></h1>
+      <nav aria-labelledby="projects">
+        <h2 id="projects"><span aria-hidden="true">~/</span>projects</h2>
+        <ul>
+          {projects.map(({name, path, summary}, index) => (
+            <li>
+              <a href={path}>
+                <span class="index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span><strong>{name}</strong><small>{summary}</small></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>
+
+<style>
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono/regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono/medium.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: dark;
+    --accent: #92efd0;
+    --muted: #a7baba;
+    --line: #304040;
+    background: #0d1314;
+    color: #ecf5f2;
+    font: 100%/1.5 "IBM Plex Mono", monospace;
+  }
+  body {
+    min-height: 100svh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background-image: radial-gradient(#9dffdc12 0.8px, transparent 0.8px);
+    background-size: 18px 18px;
+  }
+  main {
+    width: min(48rem, 88vw);
+    padding-block: 3rem;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+    color: var(--muted);
+    font-size: clamp(.78rem, 2.8vw, .93rem);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  b, strong, h1, h2 {
+    font-weight: 500;
+  }
+  b, h1 span, a:is(:hover, :focus-visible), .arrow {
+    color: var(--accent);
+  }
+  h1 {
+    margin: clamp(3rem, 10vh, 6rem) 0;
+    font-size: clamp(1.75rem, 10.4vw, 5.6rem);
+    letter-spacing: -.065em;
+    line-height: 1.1;
+  }
+  i {
+    display: inline-block;
+    width: .44em;
+    height: .1em;
+    background: var(--accent);
+    margin-left: .1em;
+  }
+  h2 {
+    margin: 0 0 .85rem;
+    font-size: .9rem;
+    color: var(--muted);
+  }
+  h2 span, .index {
+    color: #83ab9f;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  li a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(.85rem, 3vw, 2rem);
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .index {
+    font-size: .8rem;
+  }
+  strong {
+    font-size: clamp(1.05rem, 4vw, 1.25rem);
+  }
+  small {
+    display: block;
+    margin-top: .25rem;
+    font-size: clamp(.8rem, 2.5vw, .93rem);
+    color: var(--muted);
+  }
+  .arrow {
+    font-size: 1.5rem;
+    padding-inline-end: .25em;
+  }
+  a:is(:hover, :focus-visible) .arrow {
+    transform: translateX(.2em);
+  }
+  ::selection {
+    background: var(--accent);
+    color: #0d1314;
+  }
+</style>
