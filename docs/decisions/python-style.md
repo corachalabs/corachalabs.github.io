@@ -46,6 +46,21 @@ Fail the conventional check on new duplicates. Each project chooses its
 thresholds and records any existing copies in a reviewed baseline in version
 control. Remove entries as the copies are resolved.
 
+### Existing violations
+
+**A change must never make an existing violation worse.** This includes
+findings hidden by a suppression or a duplicate baseline. Compare each
+affected function or duplicated block at the merge base and the proposed
+revision using the same pinned tools and settings. Record the before and
+after values for each affected rule in the review.
+
+For inline Ruff exceptions, run `ruff check --ignore-noqa` on both versions.
+A function that grows from 56 to 59 statements still produces one warning
+at a limit of 50. Refactor it before merging. An improvement elsewhere
+cannot compensate for a regression. Never raise a limit, widen a suppression
+or expand a baseline to pass a check. Remove exceptions and baseline entries
+as you fix the findings.
+
 ### Optional semantic review
 
 When two implementations might differ in structure, run
