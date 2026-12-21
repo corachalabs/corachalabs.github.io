@@ -25,3 +25,19 @@ relicense the Labs website, site assets or trademarks.
 
 The [contribution policy](contributions.md) explains how maintainers
 decide which changes to accept in the project repositories.
+
+## Warranty and AI agent actions
+
+Each product README must include a visible disclaimer. Explain that we
+provide the software as is, without warranty to the extent permitted by
+applicable law. Link to sections 15–17 of the project's GNU AGPL v3
+for the full warranty disclaimer and limitation of liability.
+
+**Users are responsible for the actions they authorize AI agents and
+other automated systems to take on their behalf.** Give an example
+specific to the product. Explain how to limit permissions, review
+proposed actions, verify results and keep recoverable backups before
+using automation in production or other critical environments.
+
+Keep this guidance separate from the license text. It adds no conditions
+to the license.
